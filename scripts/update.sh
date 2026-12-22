@@ -69,9 +69,7 @@ done
 # shellcheck disable=SC2086 # word splitting of the file lists is intended
 git add -- $LOCKS $PKGS
 # shellcheck disable=SC2086
-git diff --staged --quiet -- $LOCKS || git commit -m "chore(deps): Lock" -- $LOCKS
-# shellcheck disable=SC2086
-git diff --staged --quiet -- $PKGS || git commit -m "chore(deps): Package update" -- $PKGS
+git diff --staged --quiet -- $LOCKS $PKGS || git commit -m "chore: Package updates" -- $LOCKS $PKGS
 git push
 
 echo "update DONE, not yet deployed"
